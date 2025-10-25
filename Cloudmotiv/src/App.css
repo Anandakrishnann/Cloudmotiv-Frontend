@@ -1,0 +1,453 @@
+.app {
+  min-height: 100vh;
+  background: #000000;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Ensure all paragraph text is white */
+.app p {
+  color: #ffffff;
+}
+
+.app-header {
+  background: rgba(0, 0, 0, 0.95);
+  backdrop-filter: blur(10px);
+  color: #ffffff;
+  padding: 2rem;
+  box-shadow: 0 8px 32px rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.app-header h1 {
+  margin: 0 0 1.5rem 0;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #ffffff;
+  text-align: center;
+}
+
+.highlight-status {
+  margin-top: 0.5rem;
+}
+
+.status-message {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: rgba(0, 0, 0, 0.95);
+  backdrop-filter: blur(10px);
+  color: #ffffff;
+  padding: 1rem 1.5rem;
+  border-radius: 15px;
+  font-size: 0.9rem;
+  box-shadow: 0 8px 25px rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.found {
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.not-found {
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.clear-btn {
+  background: #ffffff;
+  color: #000000;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(255, 255, 255, 0.3);
+}
+
+.clear-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(255, 255, 255, 0.4);
+}
+
+.main-content {
+  display: flex;
+  height: calc(100vh - 200px);
+  gap: 2rem;
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.pdf-section {
+  flex: 1;
+  background: rgba(0, 0, 0, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.analysis-section {
+  flex: 1;
+  background: rgba(0, 0, 0, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(255, 255, 255, 0.1);
+  padding: 2rem;
+  overflow-y: auto;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+/* Ensure all text elements in analysis section are white */
+.analysis-section p {
+  color: #ffffff;
+}
+
+.pdf-viewer {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.pdf-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.page-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.zoom-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pdf-controls button {
+  background: #ffffff;
+  color: #000000;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(255, 255, 255, 0.3);
+}
+
+.pdf-controls button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(255, 255, 255, 0.4);
+}
+
+.pdf-controls button:disabled {
+  background: #333333;
+  color: #666666;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: 0 2px 8px rgba(51, 51, 51, 0.3);
+}
+
+.pdf-container {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 2rem;
+  overflow: auto;
+  background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+  color: white !important;
+}
+
+.pdf-container * {
+  color: white !important;
+}
+
+.text-layer {
+  pointer-events: none;
+  z-index: 4;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.text-layer span {
+  pointer-events: none;
+}
+
+.text-layer span[style*="highlighted"] {
+  pointer-events: auto !important;
+}
+
+/* PDF.js styles */
+.react-pdf__Page {
+  margin: 0 auto;
+  box-shadow: 0 20px 40px rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  overflow: hidden;
+  color: black !important;
+  background: white;
+  position: relative;
+  z-index: 1;
+}
+
+/* TextLayer styles */
+.react-pdf__Page__textContent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: black !important;
+  transform-origin: 0% 0%;
+  white-space: pre;
+  cursor: text;
+  user-select: text;
+  opacity: 1;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.react-pdf__Page__textContent span {
+  color: black !important;
+  position: absolute;
+  white-space: pre;
+  cursor: text;
+  transform-origin: 0% 0%;
+  pointer-events: none;
+}
+
+/* AnnotationLayer styles */
+.react-pdf__Page__annotations {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.react-pdf__Page__annotation {
+  pointer-events: auto;
+}
+
+.react-pdf__Page__canvas {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  height: auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* PDF Document wrapper */
+.react-pdf__Document {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Loading and error states */
+.react-pdf__message {
+  padding: 2rem;
+  text-align: center;
+  color: #ffffff;
+  font-size: 1.1rem;
+}
+
+.react-pdf__message--loading {
+  color: #ffffff;
+}
+
+.react-pdf__message--error {
+  color: #ffffff;
+}
+
+/* Custom loading and error states */
+.pdf-loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 400px;
+  color: #ffffff;
+  font-size: 1.1rem;
+}
+
+.pdf-error {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 400px;
+  color: #ffffff;
+  text-align: center;
+  padding: 2rem;
+}
+
+.pdf-error p {
+  margin: 0.5rem 0;
+  font-size: 1rem;
+  color: #ffffff;
+}
+
+/* PDF highlighting animations */
+@keyframes highlightPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+}
+
+.pdf-highlight {
+  animation: highlightPulse 0.5s ease-in-out;
+  z-index: 10 !important;
+  position: absolute !important;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+}
+
+.pdf-page-container {
+  position: relative;
+  display: inline-block;
+  margin: 0 auto;
+  z-index: 1;
+}
+
+/* Zoom controls styling */
+.zoom-controls button {
+  min-width: 30px;
+  font-weight: bold;
+}
+
+.zoom-controls span {
+  min-width: 50px;
+  text-align: center;
+}
+
+.analysis-text h2 {
+  color: #ffffff;
+  margin-top: 0;
+  border-bottom: 3px solid #ffffff;
+  padding-bottom: 1rem;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.analysis-text h3 {
+  color: #ffffff;
+  margin-top: 2.5rem;
+  margin-bottom: 1.5rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.analysis-text h4 {
+  color: #ffffff;
+  margin-bottom: 0.75rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.finding {
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+  border-left: 5px solid #ffffff;
+  border-radius: 0 12px 12px 0;
+  box-shadow: 0 4px 15px rgba(255, 255, 255, 0.05);
+  transition: all 0.3s ease;
+  color: #ffffff;
+}
+
+.finding p {
+  color: #ffffff;
+}
+
+.finding:hover {
+  transform: translateX(5px);
+  box-shadow: 0 8px 25px rgba(255, 255, 255, 0.1);
+}
+
+.evidence {
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+  border-left: 5px solid #ffffff;
+  border-radius: 0 12px 12px 0;
+  box-shadow: 0 4px 15px rgba(255, 255, 255, 0.05);
+  transition: all 0.3s ease;
+  color: #ffffff;
+}
+
+.evidence p {
+  color: #ffffff;
+}
+
+.evidence:hover {
+  transform: translateX(5px);
+  box-shadow: 0 8px 25px rgba(255, 255, 255, 0.1);
+}
+
+.evidence blockquote {
+  margin: 1rem 0 0 0;
+  font-style: italic;
+  color: #ffffff;
+  border-left: 4px solid #ffffff;
+  padding-left: 1.5rem;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.reference-link {
+  display: inline-block;
+  transition: all 0.15s ease;
+  border-radius: 4px;
+  padding: 2px 4px;
+  margin: 0 1px;
+}
+
+.reference-link:hover {
+  background: #ffffff;
+  color: #000000 !important;
+  border-radius: 6px;
+  padding: 3px 6px;
+  transition: all 0.15s ease;
+  box-shadow: 0 2px 8px rgba(255, 255, 255, 0.4);
+}
+
+@media (max-width: 768px) {
+  .main-content {
+    flex-direction: column;
+    height: auto;
+  }
+  
+  .pdf-section,
+  .analysis-section {
+    flex: none;
+    min-height: 400px;
+  }
+}
